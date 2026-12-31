@@ -1,25 +1,8 @@
 import type { Metadata } from 'next';
-import * as production from 'react/jsx-runtime';
-import rehypeParse from 'rehype-parse';
-import rehypeReact, { type Options } from 'rehype-react';
-import { unified } from 'unified';
-import Article from '@/components/Article';
 import Categories from '@/components/Categories';
 import Typography from '@/components/Typography';
 import { getAllPosts } from '@/lib/api';
-import { markdownToHtml } from '@/lib/transpiler';
-
-const rehypeReactOptions: Options = {
-  passNode: true,
-  Fragment: production.Fragment,
-  jsx: production.jsx,
-  jsxs: production.jsxs,
-  components: {},
-};
-
-const processor = unified()
-  .use(rehypeParse, { fragment: true })
-  .use(rehypeReact, rehypeReactOptions);
+import SnippetArticles from './_components/SnippetArticles';
 
 export const metadata: Metadata = {
   title: 'Snippets',
@@ -28,12 +11,6 @@ export const metadata: Metadata = {
 
 export default async function SnippetsPage() {
   const posts = await getAllPosts();
-  const parsedPosts = await Promise.all(
-    posts.map(async (post) => ({
-      ...post,
-      content: await markdownToHtml(post.content),
-    }))
-  );
 
   const allCategories = posts
     .map((post) => post.category)
@@ -51,11 +28,7 @@ export default async function SnippetsPage() {
         various places.
       </Typography>
       <Categories categories={categories} />
-      {parsedPosts.map((post) => (
-        <Article key={post.slug} post={post}>
-          {processor.processSync(post.content).result}
-        </Article>
-      ))}
+      <SnippetArticles posts={posts} />
     </>
   );
 }
