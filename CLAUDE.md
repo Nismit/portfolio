@@ -1,126 +1,48 @@
-# Portfolio Project Instructions
+# Portfolio
 
-## Project Overview
-
-Portfolio site built with Next.js 16 App Router + Tailwind CSS v4 + TypeScript.
-Output as Static Site Generation (SSG).
-
-Reference: @overview.md, @plan.md
+Personal site (nismit.me): Next.js App Router, Tailwind CSS v4, TypeScript,
+exported as static files (`output: 'export'`). Vercel deploys `master` to
+production.
 
 ## Commands
 
 ```bash
-# Development
-npm run dev          # Start development server
-
-# Lint & Format
-npm run lint         # Run Biome lint
-npm run format       # Run Biome format
-
-# Build
-npm run build        # Production build (SSG)
-npm run start        # Start production server
-
-# Test
-npm run test         # Run Vitest
-npm run test:watch   # Run Vitest in watch mode
+npm run dev
+npm run lint        # Biome; `npm run lint:fix` applies safe fixes
+npm run typecheck
+npm run test
+npm run build       # writes out/
+npx serve out       # look at the build; `npm run start` fails with static export
 ```
 
-## Code Style
+Run lint, typecheck, test and build before committing. CI runs them on pull
+requests only, so nothing checks a direct push to `master`.
 
-### TypeScript
-- Use `import type { X }` to separate type-only imports
-- Define types explicitly, never use `any`
-- Prefer `type` over `interface`
+## Where things are
 
-### React / Next.js 16 App Router
+- `src/app/`: pages. The root layout already renders `Header` and wraps every page in `<main>` (`_components/MainContainer.tsx`).
+- `src/components/<Name>/index.tsx`: shared components, tests beside them.
+- `src/data/`: `projects.json`, `social.json` and `snippets/*.md`.
+- `src/lib/api.ts` reads the snippets; `transpiler.ts` turns their Markdown into HTML.
+- `src/styles.css`: Tailwind's `@theme` (colours, font, sizes). There is no `tailwind.config`.
 
-**Server Components (default):**
-- Use for data fetching, DB connections, handling sensitive data
-- Can fetch data directly with `async/await`
-- Not included in client JS bundle
+Some things are listed in more than one place:
 
-**Client Components:**
-- Add `'use client'` directive at the top
-- Only when useState, useEffect, or event handlers are needed
-- When accessing browser APIs like localStorage
+- **Page:** also add it to the items in `src/components/CommandMenu/CommandMenu.tsx`, the site's only navigation.
+- **Project with a detail page:** an entry in `projects.json` makes `/projects/<id>`; `src/app/projects/page.tsx` links to it by hand.
+- **Social link:** `social.json`, the icon map in `src/components/Social/index.tsx`, and the command menu.
+- **Snippet language:** `transpiler.ts` highlights only JavaScript, TypeScript, CSS and markup; register any other there.
 
-**Important: Next.js 15+ changes:**
-- `params` and `searchParams` are now `Promise`
-- Must use `const { slug } = await params` to access values
+## Conventions
 
-**Directory Structure:**
-```
-src/
-├── app/                    # App Router
-│   ├── layout.tsx          # Root Layout (required)
-│   ├── page.tsx            # Home page
-│   ├── [route]/
-│   │   └── page.tsx
-│   └── _components/        # Route-specific components
-├── components/             # Shared components
-│   └── [Name]/index.tsx
-└── lib/                    # Utilities
-```
-
-**File Conventions:**
-- `layout.tsx` - Shared layout (preserves state)
-- `page.tsx` - Page component
-- `loading.tsx` - Loading UI
-- `error.tsx` - Error boundary (`'use client'` required)
-- `not-found.tsx` - 404 page
-
-### Tailwind CSS v4
-- Write styles inline in `className`
-- Extract to variables when too long (e.g., `const containerStyles = "..."`)
-- Custom colors defined in `@theme` block in `src/styles.css`
-- No `tailwind.config.ts` file - configuration is in CSS
-
-### File Naming
-- Components: PascalCase (`Button.tsx`)
-- Utilities: camelCase (`formatDate.ts`)
-- Constants: UPPER_SNAKE_CASE (`const MAX_COUNT = 10`)
-
-## Static Generation (SSG)
-
-- Dynamic routes pre-generated with `generateStaticParams`
-- Full static output with `output: 'export'`
-- Server-only features (cookies, headers at runtime) not available
-
-## Testing
-
-- Test files: `*.test.ts` or `*.test.tsx`
-- Component tests use React Testing Library
-- Keep mocks minimal, test actual behavior
+- Static export: every dynamic route needs `generateStaticParams`; no cookies, headers or other request-time features. Images are unoptimized.
+- Server Components by default; `'use client'` only for state, effects, events or browser APIs.
+- `type` rather than `interface`, and `import type` for types. Avoid `any`; `transpiler.ts` uses it for syntax tree nodes.
+- Text goes through `Typography` (`variant` for the look, `component` for the tag). Other styling is Tailwind classes in `className`.
+- Import from `src/` as `@/...`.
 
 ## Git
 
-### Commit Rules
-- Commit messages in English
-- Conventional Commits format: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`
-- Working branch: `v5`
-
-### Commit Timing
-- **Claude commits automatically**
-- Commit as soon as changes are verified working
-- 1 commit = 1 understandable change
-
-### Commit Granularity Guidelines
-- Page migration: 1 commit per completed page
-- Component migration: 1 commit per completed component
-- Config changes: 1 commit per completed config
-- Refactoring: 1 commit per improvement
-
-### Commit Message Examples
-```
-feat: add root layout for App Router
-feat: migrate about page to App Router
-refactor: convert Header component to Tailwind
-chore: setup Biome linter
-test: add tests for api utility functions
-```
-
-### Prohibited Actions
-- Do not combine unrelated changes in one commit
-- Do not commit when build is broken
-- Avoid WIP (work in progress) commits
+- Work on `master`. Commit once the checks pass, one understandable change per commit; ask before pushing, since that deploys.
+- English messages in Conventional Commits form (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`).
+- Dependabot opens dependency updates daily, and minor and patch ones merge by themselves: pull before starting.

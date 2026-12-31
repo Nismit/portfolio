@@ -1,39 +1,34 @@
 ---
 name: create-component
-description: Create a new React component following project conventions
+description: Add a shared React component to the portfolio site. Use when asked for a new component under src/components.
 ---
 
-# Create Component: $ARGUMENTS
+# Create component: $ARGUMENTS
 
-## Structure
+First check whether `Typography`, `ListItem` or `Icons` already covers it. A component used by one route only goes in that route's `_components/` instead.
 
-```
-src/components/[ComponentName]/
-├── index.tsx        # Main component
-├── styles.ts        # Tailwind styles (optional)
-└── [ComponentName].test.tsx  # Tests
-```
-
-## Template
+Create `src/components/<Name>/index.tsx`, in the form the others have:
 
 ```tsx
-// src/components/[ComponentName]/index.tsx
+import type { FC } from 'react';
+import Typography from '@/components/Typography';
+
 type Props = {
-  // Define props here
+  title: string;
 };
 
-export const ComponentName = ({ ...props }: Props) => {
+const Example: FC<Props> = ({ title }) => {
   return (
-    <div className="...">
-      {/* Component content */}
+    <div className="flex gap-4 border-t border-primary-fade">
+      <Typography variant="title">{title}</Typography>
     </div>
   );
 };
+
+export default Example;
 ```
 
-## Checklist
-
-1. Create component file with proper TypeScript types
-2. Use Tailwind CSS for styling
-3. Add test file with basic render test
-4. Export from component index
+- Default export. `CommandMenu` and `Icons`, which hold several components, use named ones.
+- Style with Tailwind classes in `className`, and the colours from `@theme` in `src/styles.css` (`text-primary`, `border-primary-fade`, ...).
+- Add `'use client'` only for state, effects, events or browser APIs.
+- Add `<Name>.test.tsx` beside it; see the `create-test` skill.

@@ -1,61 +1,32 @@
 ---
 name: create-test
-description: Create tests using Vitest and React Testing Library
+description: Write Vitest and React Testing Library tests for the portfolio site. Use when adding or changing tests for a component or a src/lib function.
 ---
 
-# Create Test: $ARGUMENTS
+# Create test: $ARGUMENTS
 
-## Test File Location
-
-- Component tests: `src/components/[Name]/[Name].test.tsx`
-- Utility tests: `src/lib/[name].test.ts`
-- Page tests: `src/app/[path]/page.test.tsx`
-
-## Component Test Template
+Tests sit beside the code: `src/components/<Name>/<Name>.test.tsx`, `src/lib/<name>.test.ts`.
 
 ```tsx
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
-import { ComponentName } from './index';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import Example from './index';
 
-describe('ComponentName', () => {
-  it('renders correctly', () => {
-    render(<ComponentName />);
-    expect(screen.getByRole('...')).toBeInTheDocument();
-  });
-
-  it('handles user interaction', async () => {
+describe('Example', () => {
+  it('calls onSelect when clicked', async () => {
     const user = userEvent.setup();
-    render(<ComponentName />);
+    const onSelect = vi.fn();
+    render(<Example onSelect={onSelect} />);
 
-    await user.click(screen.getByRole('button'));
-    expect(...).toBe(...);
+    await user.click(screen.getByRole('button', { name: 'Select' }));
+
+    expect(onSelect).toHaveBeenCalledOnce();
   });
 });
 ```
 
-## Utility Test Template
-
-```ts
-import { describe, it, expect } from 'vitest';
-import { utilityFunction } from './utility';
-
-describe('utilityFunction', () => {
-  it('returns expected value', () => {
-    const result = utilityFunction(input);
-    expect(result).toBe(expected);
-  });
-
-  it('handles edge cases', () => {
-    expect(utilityFunction(null)).toBe(...);
-    expect(utilityFunction(undefined)).toBe(...);
-  });
-});
-```
-
-## Guidelines
-
-- Test behavior, not implementation
-- Use meaningful test descriptions
-- Avoid mocking unless necessary
-- Run `npm run test` to verify tests pass
+- Test what a visitor sees or does; find elements by role or text, not by class.
+- Mock only what jsdom lacks. `vitest.setup.ts` already covers `ResizeObserver` and `scrollIntoView`; `CommandMenu.test.tsx` shows how to mock `useRouter`.
+- Tests in `src/lib` read the real files in `src/data`, so assert the shape and not today's content.
+- Run one file with `npx vitest run <path>`, then `npm run test` and `npm run typecheck`.
