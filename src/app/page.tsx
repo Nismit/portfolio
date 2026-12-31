@@ -10,8 +10,8 @@ export default function HomePage() {
       <Typography variant="body" component="p" margin={[0, 0, '1rem', 0]}>
         Hello 👋
         <br />
-        My portfolio site never get updated every time after I create it, so I want to make
-        something functional and something useful.
+        My portfolio site never gets updated after I create it, so I want to make something
+        functional and something useful.
       </Typography>
       <Typography variant="body" component="p" margin={[0, 0, '1rem', 0]}>
         I am Michinobu Nishimoto, a front-end developer based in Vancouver. I had worked in several
