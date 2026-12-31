@@ -51,7 +51,7 @@ const rehypePrism = () => {
 
   const transformer = (tree: any) => {
     visit(tree, (node: any, _: number | null | undefined, parent: any): undefined => {
-      if (!parent || parent.tagName !== 'pre' || node.tagName !== 'code') {
+      if (parent?.tagName !== 'pre' || node.tagName !== 'code') {
         return;
       }
 
