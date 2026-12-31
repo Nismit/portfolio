@@ -9,7 +9,7 @@ type Props = {
 const Categories: FC<Props> = ({ categories }) => {
   return (
     <div className="relative">
-      <ul className="p-0 m-0 flex flex-col gap-2 list-none fixed -ml-37.5">
+      <ul className="flex flex-wrap gap-4 mb-8 lg:fixed lg:flex-col lg:gap-2 lg:mb-0 lg:-ml-37.5">
         {categories.map((category) => (
           <li key={category} className="capitalize">
             <Link
