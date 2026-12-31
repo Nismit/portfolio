@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import * as production from 'react/jsx-runtime';
 import rehypeParse from 'rehype-parse';
 import rehypeReact, { type Options } from 'rehype-react';
@@ -19,6 +20,11 @@ const rehypeReactOptions: Options = {
 const processor = unified()
   .use(rehypeParse, { fragment: true })
   .use(rehypeReact, rehypeReactOptions);
+
+export const metadata: Metadata = {
+  title: 'Snippets',
+  description: 'Useful code snippets from work and personal projects',
+};
 
 export default async function SnippetsPage() {
   const posts = await getAllPosts();

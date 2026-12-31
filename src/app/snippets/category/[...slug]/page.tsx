@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import * as production from 'react/jsx-runtime';
 import rehypeParse from 'rehype-parse';
 import rehypeReact, { type Options } from 'rehype-react';
@@ -28,6 +29,15 @@ export async function generateStaticParams() {
   return allCategories.map((category) => ({
     slug: [category],
   }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+
+  return {
+    title: `Snippets: ${slug[0]}`,
+    description: `Code snippets about ${slug[0]}`,
+  };
 }
 
 export default async function SnippetsCategoryPage({ params }: Props) {

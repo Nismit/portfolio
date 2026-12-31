@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import ListItem from '@/components/ListItem';
 import Typography from '@/components/Typography';
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description: 'Personal projects and client websites by Michinobu Nishimoto',
+};
 
 export default function ProjectsPage() {
   return (

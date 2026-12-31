@@ -7,7 +7,10 @@ import '@/styles.css';
 import '@/prism-night-owl.css';
 
 export const metadata: Metadata = {
-  title: 'Michinobu Nishimoto | Front End Engineer',
+  title: {
+    default: 'Michinobu Nishimoto | Front End Engineer',
+    template: '%s | Michinobu Nishimoto',
+  },
   description: 'Front-end developer based in Vancouver',
   icons: {
     icon: '/favicon.ico',

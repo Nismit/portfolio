@@ -12,7 +12,7 @@ import type { Metadata } from 'next';
 import Typography from '@/components/Typography';
 
 export const metadata: Metadata = {
-  title: 'Page | Michinobu Nishimoto',
+  title: 'Page', // the root layout appends the site name
   description: 'One sentence about the page',
 };
 

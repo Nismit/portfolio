@@ -1,4 +1,10 @@
+import type { Metadata } from 'next';
 import Typography from '@/components/Typography';
+
+export const metadata: Metadata = {
+  title: 'Uses',
+  description: 'Hardware, software and work station Michinobu Nishimoto uses',
+};
 
 export default function UsesPage() {
   return (

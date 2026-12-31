@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import ProjectImages from '@/components/ProjectImages';
 import ProjectInformation from '@/components/ProjectInformation';
@@ -12,6 +13,16 @@ export async function generateStaticParams() {
   return Projects.projects.map((project) => ({
     id: project.id,
   }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const project = Projects.projects.find((p) => p.id === id);
+
+  return {
+    title: project?.title,
+    description: project && `${project.title} website, built with ${project.stack}`,
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -43,7 +54,7 @@ export default async function ProjectPage({ params }: Props) {
         />
       )}
       <ProjectInformation client={title} stack={stack} />
-      <ProjectImages images={images} />
+      <ProjectImages title={title} images={images} />
     </>
   );
 }
