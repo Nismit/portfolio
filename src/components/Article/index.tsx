@@ -14,7 +14,9 @@ const Article: FC<Props> = ({ post, children }) => {
       <Typography variant="title" component="h2" margin={[0, 0, '1.5rem', 0]}>
         {post.title}
       </Typography>
-      {children}
+      <div className="[&_a]:underline [&_a]:underline-offset-[0.3rem] [&_a]:hover:no-underline">
+        {children}
+      </div>
       <Typography variant="body" component="p" margin={[0, 0, '1rem', 0]}>
         <Link
           href={`/snippets/category/${post.category}`}
@@ -27,7 +29,7 @@ const Article: FC<Props> = ({ post, children }) => {
         </Link>
       </Typography>
       <Typography variant="body" component="p" className="text-primary-fade">
-        Last Updated: {post.date}
+        Last Updated: {post.date.slice(0, 10)}
       </Typography>
     </article>
   );

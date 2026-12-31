@@ -24,7 +24,7 @@
   --color-background: rgb(11 16 26);
   --color-primary: rgb(243 244 246);
   --color-secondary: rgb(152 161 179);
-  --color-primary-fade: rgb(102 104 109);
+  --color-primary-fade: rgb(125 128 135);
   --color-tertiary: rgb(62 70 89);
   --color-cmdk-bg: rgb(19 26 38);
   --color-cmdk-selected: rgb(32 44 64);
@@ -78,7 +78,7 @@
   --background: 11, 16, 26;
   --primary: 243, 244, 246;
   --secondary: 152, 161, 179;
-  --primary-fade: 102, 104, 109;
+  --primary-fade: 125, 128, 135;
   --tertiary: 62, 70, 89;
   --font-weight-regular: 400;
   --font-weight-medium: 500;

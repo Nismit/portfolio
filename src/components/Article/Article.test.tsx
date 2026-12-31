@@ -31,9 +31,9 @@ describe('Article', () => {
     expect(categoryLink).toHaveAttribute('href', '/snippets/category/css');
   });
 
-  it('renders last updated date', () => {
-    render(<Article post={mockPost}>Content</Article>);
+  it('renders last updated date without the time', () => {
+    render(<Article post={{ ...mockPost, date: '2024-01-15T18:52:47-08:00' }}>Content</Article>);
 
-    expect(screen.getByText(/Last Updated: 2024-01-15/)).toBeInTheDocument();
+    expect(screen.getByText('Last Updated: 2024-01-15')).toBeInTheDocument();
   });
 });

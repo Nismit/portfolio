@@ -34,13 +34,13 @@ export default function UsesPage() {
         >
           Hardware
         </Typography>
-        <ul>
+        <ul className="list-disc pl-5">
           <li>
             <Typography variant="body">Mac Mini (Apple, M4 2024) for work in my home</Typography>
           </li>
           <li>
             <Typography variant="body">Desktop PC mostly for gaming;</Typography>
-            <ul>
+            <ul className="list-[circle] pl-5">
               <li>
                 <Typography variant="body">OS: Windows11</Typography>
               </li>
@@ -79,7 +79,7 @@ export default function UsesPage() {
         >
           Software
         </Typography>
-        <ul>
+        <ul className="list-disc pl-5">
           <li>
             <Typography variant="body">Visual Studio Code (Mainly using)</Typography>
           </li>
@@ -107,7 +107,7 @@ export default function UsesPage() {
         >
           Work Station
         </Typography>
-        <ul>
+        <ul className="list-disc pl-5">
           <li>
             <Typography variant="body">Progressive Desk (Standing Desk)</Typography>
           </li>
