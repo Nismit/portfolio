@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { CommandEmpty } from './CommandEmpty';
 import { CommandGroup } from './CommandGroup';
 import { useCommand } from './context';
@@ -12,6 +12,7 @@ type Props = {
 
 export const CommandList = ({ onSelect }: Props) => {
   const { filteredItems, activeId, setActiveId } = useCommand();
+  const listRef = useRef<HTMLDivElement>(null);
 
   const groups = useMemo(() => {
     const map = new Map<string, CommandItemData[]>();
@@ -37,7 +38,11 @@ export const CommandList = ({ onSelect }: Props) => {
           nextIndex = currentIndex <= 0 ? filteredItems.length - 1 : currentIndex - 1;
         }
 
-        setActiveId(filteredItems[nextIndex]?.id ?? null);
+        const nextId = filteredItems[nextIndex]?.id ?? null;
+        setActiveId(nextId);
+        listRef.current
+          ?.querySelector(`[data-id="${nextId}"]`)
+          ?.scrollIntoView({ block: 'nearest' });
       }
 
       if (e.key === 'Enter') {
@@ -56,7 +61,7 @@ export const CommandList = ({ onSelect }: Props) => {
   }
 
   return (
-    <div className="max-h-75 overflow-auto overscroll-contain">
+    <div ref={listRef} className="max-h-75 overflow-auto overscroll-contain">
       {groups.map(([heading, items]) => (
         <CommandGroup key={heading} heading={heading} items={items} onSelect={onSelect} />
       ))}

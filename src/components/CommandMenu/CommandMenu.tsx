@@ -73,7 +73,7 @@ type Props = {
 export const CommandMenu = ({ open, setOpen }: Props) => {
   const router = useRouter();
   const [search, setSearch] = useState('');
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [selectedId, setActiveId] = useState<string | null>(null);
 
   const filteredItems = useMemo(() => {
     if (!search.trim()) return ITEMS;
@@ -81,18 +81,16 @@ export const CommandMenu = ({ open, setOpen }: Props) => {
     return ITEMS.filter((item) => item.label.toLowerCase().includes(query));
   }, [search]);
 
+  // The selection falls back to the first result when a search filters it out.
+  const activeId =
+    (filteredItems.find((item) => item.id === selectedId) ?? filteredItems[0])?.id ?? null;
+
   useEffect(() => {
     if (!open) {
       setSearch('');
       setActiveId(null);
     }
   }, [open]);
-
-  useEffect(() => {
-    if (open && filteredItems.length > 0 && !activeId) {
-      setActiveId(filteredItems[0].id);
-    }
-  }, [open, filteredItems, activeId]);
 
   const handleSelect = useCallback(
     (item: CommandItemData) => {
@@ -108,7 +106,7 @@ export const CommandMenu = ({ open, setOpen }: Props) => {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.key === 'k' && e.metaKey) || (e.key === '/' && e.metaKey)) {
+      if ((e.key === 'k' || e.key === '/') && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setOpen((prev) => !prev);
       }

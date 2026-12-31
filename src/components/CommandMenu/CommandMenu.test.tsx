@@ -98,6 +98,46 @@ describe('CommandMenu', () => {
     );
   });
 
+  it('opens the first result of a search with Enter', async () => {
+    const user = userEvent.setup();
+    render(<CommandMenu open={true} setOpen={vi.fn()} />);
+
+    await user.type(screen.getByRole('textbox'), 'git{Enter}');
+
+    expect(mockWindowOpen).toHaveBeenCalledWith('https://github.com/Nismit', '_blank', 'noopener');
+  });
+
+  it('opens the item focused with Tab with Enter', async () => {
+    const user = userEvent.setup();
+    render(<CommandMenu open={true} setOpen={vi.fn()} />);
+
+    await user.click(screen.getByRole('textbox'));
+    await user.tab();
+    await user.tab();
+    await user.keyboard('{Enter}');
+
+    expect(mockPush).toHaveBeenCalledWith('/projects');
+  });
+
+  it('scrolls to the item selected with the arrow keys', async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView');
+    render(<CommandMenu open={true} setOpen={vi.fn()} />);
+
+    await user.keyboard('{ArrowUp}');
+
+    expect(scrollIntoView.mock.contexts).toEqual([screen.getByRole('button', { name: 'Email' })]);
+  });
+
+  it('toggles menu with ctrl+k', () => {
+    const setOpen = vi.fn();
+    render(<CommandMenu open={false} setOpen={setOpen} />);
+
+    fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
+
+    expect(setOpen).toHaveBeenCalled();
+  });
+
   it('toggles menu with keyboard shortcut cmd+k', () => {
     const setOpen = vi.fn();
     render(<CommandMenu open={false} setOpen={setOpen} />);

@@ -18,12 +18,14 @@ export const CommandItem = ({ item, onSelect }: Props) => {
   return (
     <button
       type="button"
+      data-id={item.id}
       data-active={isActive}
       className={`w-full cursor-pointer text-base flex items-center justify-between gap-3 py-3 px-6 select-none transition-colors ${
         isActive ? 'bg-cmdk-selected' : ''
       }`}
       onClick={() => onSelect(item)}
       onMouseEnter={() => setActiveId(item.id)}
+      onFocus={() => setActiveId(item.id)}
     >
       <div className="flex items-center gap-4">
         {item.icon}
